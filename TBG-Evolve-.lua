@@ -13,9 +13,9 @@ local u8 = encoding.UTF8
 local CONFIG_DIR  = getWorkingDirectory() .. "\\config"
 local CONFIG_PATH = CONFIG_DIR .. "\\TBGevolve.json"
 
--- Настройки автообновления (замените <ВАШ_НИК> и <РЕПО> на свои)
-local UPDATE_VERSION_URL = "https://raw.githubusercontent.com/<ВАШ_НИК>/<РЕПО>/main/version.json"
-local UPDATE_SCRIPT_URL  = "https://raw.githubusercontent.com/<ВАШ_НИК>/<РЕПО>/main/TBGevolve.lua"
+-- ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Г ГўГІГ®Г®ГЎГ­Г®ГўГ«ГҐГ­ГЁГї (Г§Г Г¬ГҐГ­ГЁГІГҐ <Г‚ГЂГ_ГЌГ€ГЉ> ГЁ <ГђГ…ГЏГЋ> Г­Г  Г±ГўГ®ГЁ)
+local UPDATE_VERSION_URL = "https://raw.githubusercontent.com/<Г‚ГЂГ_ГЌГ€ГЉ>/<ГђГ…ГЏГЋ>/main/version.json"
+local UPDATE_SCRIPT_URL  = "https://raw.githubusercontent.com/<Г‚ГЂГ_ГЌГ€ГЉ>/<ГђГ…ГЏГЋ>/main/TBGevolve.lua"
 local UPDATE_TMP_JSON    = CONFIG_DIR .. "\\tbg_update_version.json"
 
 local function parse_ver(v)
@@ -24,9 +24,9 @@ local function parse_ver(v)
 end
 
 local function download_latest_lua(force)
-    if UPDATE_VERSION_URL:find("<ВАШ_НИК>", 1, true) then
+    if UPDATE_VERSION_URL:find("<Г‚ГЂГ_ГЌГ€ГЉ>", 1, true) then
         if force then
-            sampAddChatMessage("[TBG] Укажите ник и репозиторий GitHub в начале TBGevolve.lua.", 0xFF4444)
+            sampAddChatMessage("[TBG] Г“ГЄГ Г¦ГЁГІГҐ Г­ГЁГЄ ГЁ Г°ГҐГЇГ®Г§ГЁГІГ®Г°ГЁГ© GitHub Гў Г­Г Г·Г Г«ГҐ TBGevolve.lua.", 0xFF4444)
         end
         return
     end
@@ -50,10 +50,10 @@ local function download_latest_lua(force)
             end
 
             local url = (info.url and info.url ~= "") and info.url or UPDATE_SCRIPT_URL
-            sampAddChatMessage(string.format("[TBG] Обновление %s -> %s...", thisScript().version, info.version), 0x00FF88)
+            sampAddChatMessage(string.format("[TBG] ГЋГЎГ­Г®ГўГ«ГҐГ­ГЁГҐ %s -> %s...", thisScript().version, info.version), 0x00FF88)
             downloadUrlToFile(url, thisScript().path, function(_, dl_status)
                 if dl_status == 6 then
-                    sampAddChatMessage("[TBG] Файл обновлён, перезагрузка...", 0x00FF88)
+                    sampAddChatMessage("[TBG] Г”Г Г©Г« Г®ГЎГ­Г®ГўГ«ВёГ­, ГЇГҐГ°ГҐГ§Г ГЈГ°ГіГ§ГЄГ ...", 0x00FF88)
                     thisScript():reload()
                 end
             end)
@@ -61,12 +61,12 @@ local function download_latest_lua(force)
     end)
 end
 
--- Единый конфиг всех модулей
+-- Г…Г¤ГЁГ­Г»Г© ГЄГ®Г­ГґГЁГЈ ГўГ±ГҐГµ Г¬Г®Г¤ГіГ«ГҐГ©
 local cfg = {
-    -- Модуль 1: выдача оружия /fsafe
+    -- ГЊГ®Г¤ГіГ«Гј 1: ГўГ»Г¤Г Г·Г  Г®Г°ГіГ¦ГЁГї /fsafe
     weapon_delay_ms = 1300,
     key1 = 0x42, -- B
-    key2 = 0x31, -- 1 (0 если одна клавиша)
+    key2 = 0x31, -- 1 (0 ГҐГ±Г«ГЁ Г®Г¤Г­Г  ГЄГ«Г ГўГЁГёГ )
     weapon_commands = {
         "/fsafe de 35",
         "/fsafe m4 250",
@@ -74,33 +74,33 @@ local cfg = {
         "/fsafe drug 50",
     },
 
-    -- Модуль 2: авто-реклама семьи
+    -- ГЊГ®Г¤ГіГ«Гј 2: Г ГўГІГ®-Г°ГҐГЄГ«Г Г¬Г  Г±ГҐГ¬ГјГЁ
     ad_active       = true,
     ad_interval_min = 60,
     ad_delay_ms     = 1300,
     ad_messages     = {
-        "/fc Ищу человека который желает продвинуться в семье и заработать денег!",
-        "/fc Нужно выполнять ежедневно контракты или же участвовать на войнах контейнеров.",
-        "/fc Телеграм канал семьи: https://t.me/+uPa93fQNwTtjNmMy",
+        "/fc Г€Г№Гі Г·ГҐГ«Г®ГўГҐГЄГ  ГЄГ®ГІГ®Г°Г»Г© Г¦ГҐГ«Г ГҐГІ ГЇГ°Г®Г¤ГўГЁГ­ГіГІГјГ±Гї Гў Г±ГҐГ¬ГјГҐ ГЁ Г§Г Г°Г ГЎГ®ГІГ ГІГј Г¤ГҐГ­ГҐГЈ!",
+        "/fc ГЌГіГ¦Г­Г® ГўГ»ГЇГ®Г«Г­ГїГІГј ГҐГ¦ГҐГ¤Г­ГҐГўГ­Г® ГЄГ®Г­ГІГ°Г ГЄГІГ» ГЁГ«ГЁ Г¦ГҐ ГіГ·Г Г±ГІГўГ®ГўГ ГІГј Г­Г  ГўГ®Г©Г­Г Гµ ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г®Гў.",
+        "/fc Г’ГҐГ«ГҐГЈГ°Г Г¬ ГЄГ Г­Г Г« Г±ГҐГ¬ГјГЁ: https://t.me/+uPa93fQNwTtjNmMy",
     },
 
-    -- Модуль 3: авто-еда
+    -- ГЊГ®Г¤ГіГ«Гј 3: Г ГўГІГ®-ГҐГ¤Г 
     eat_enabled      = true,
     eat_priority     = { "/eat 4", "/eat 1", "/eat 2", "/eat 3" },
     eat_portions     = 2,
     eat_delay_ms     = 1200,
     eat_cooldown_sec = 10,
 
-    -- Модуль 4: авто-инвайт (/finvite) и состав
+    -- ГЊГ®Г¤ГіГ«Гј 4: Г ГўГІГ®-ГЁГ­ГўГ Г©ГІ (/finvite) ГЁ Г±Г®Г±ГІГ Гў
     invite_enabled      = false,
     invite_max_dist     = 300.0,
     invite_delay_ms     = 1300,
     my_rank             = 7,
     required_rank       = 5,
-    manage_rank         = 6, -- 6 ранг: Заместитель
-    boss_rank           = 7, -- 7 ранг: Босс
+    manage_rank         = 6, -- 6 Г°Г Г­ГЈ: Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј
+    boss_rank           = 7, -- 7 Г°Г Г­ГЈ: ГЃГ®Г±Г±
     auto_offfmembers    = false,
-    -- Настраиваемые главой права рангов (по умолчанию: 6+ зам, 7 глава)
+    -- ГЌГ Г±ГІГ°Г ГЁГўГ ГҐГ¬Г»ГҐ ГЈГ«Г ГўГ®Г© ГЇГ°Г ГўГ  Г°Г Г­ГЈГ®Гў (ГЇГ® ГіГ¬Г®Г«Г·Г Г­ГЁГѕ: 6+ Г§Г Г¬, 7 ГЈГ«Г ГўГ )
     rank_fambank        = 7,
     rank_fblacklist_mod = 7,
     rank_fgiverank      = 6,
@@ -110,14 +110,14 @@ local cfg = {
     rank_offfuninvite   = 7,
     family_salary       = "0$",
 
-    -- Модуль 5: Telegram-оповещения о контейнерах
+    -- ГЊГ®Г¤ГіГ«Гј 5: Telegram-Г®ГЇГ®ГўГҐГ№ГҐГ­ГЁГї Г® ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г Гµ
     tg_enabled          = false,
     tg_bot_token        = "",
     tg_chat_id          = "",
     tg_cooldown_sec     = 60,
 }
 
--- Состояние выполнения
+-- Г‘Г®Г±ГІГ®ГїГ­ГЁГҐ ГўГ»ГЇГ®Г«Г­ГҐГ­ГЁГї
 local weapon_running = false
 local ad_running     = false
 local ad_last_time   = 0
@@ -129,7 +129,7 @@ local out_of_cur_food  = false
 local invite_last_time = 0
 local last_invite_id   = -1
 
--- Список ников администрации (в нижнем регистре для автовыключения /finvite)
+-- Г‘ГЇГЁГ±Г®ГЄ Г­ГЁГЄГ®Гў Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г Г¶ГЁГЁ (Гў Г­ГЁГ¦Г­ГҐГ¬ Г°ГҐГЈГЁГ±ГІГ°ГҐ Г¤Г«Гї Г ГўГІГ®ГўГ»ГЄГ«ГѕГ·ГҐГ­ГЁГї /finvite)
 local FINVITE_ADMINS = {
     ["aitesu_matsumoto"] = true,
     ["aleksei_kuznetcov"] = true,
@@ -174,8 +174,8 @@ local FINVITE_ADMINS = {
     ["yuliya_ermak"] = true,
 }
 
-local invited_ids = {} -- оставлено для совместимости с /sinv reset
-local declined_invite_ids = {} -- ID, отказавшиеся на N
+local invited_ids = {} -- Г®Г±ГІГ ГўГ«ГҐГ­Г® Г¤Г«Гї Г±Г®ГўГ¬ГҐГ±ГІГЁГ¬Г®Г±ГІГЁ Г± /sinv reset
+local declined_invite_ids = {} -- ID, Г®ГІГЄГ Г§Г ГўГёГЁГҐГ±Гї Г­Г  N
 local last_player_pos = nil
 local teleport_grace_until = 0
 local SINVI_TELEPORT_DIST = 45.0
@@ -206,7 +206,7 @@ local function disable_invite_by_admin(admin_nick, admin_id)
     if save_cfg then
         save_cfg()
     end
-    sampAddChatMessage(string.format("[TBG] Обнаружен админ %s[%d] в зоне прорисовки! Авто-инвайт (/sinv) ВЫКЛЮЧЕН.", admin_nick, admin_id), 0xFF4444)
+    sampAddChatMessage(string.format("[TBG] ГЋГЎГ­Г Г°ГіГ¦ГҐГ­ Г Г¤Г¬ГЁГ­ %s[%d] Гў Г§Г®Г­ГҐ ГЇГ°Г®Г°ГЁГ±Г®ГўГЄГЁ! ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ (/sinv) Г‚Г›ГЉГ‹ГћГ—Г…ГЌ.", admin_nick, admin_id), 0xFF4444)
 end
 
 local function stop_sinv_by_teleport(dist)
@@ -218,16 +218,16 @@ local function stop_sinv_by_teleport(dist)
     if save_cfg then
         save_cfg()
     end
-    sampAddChatMessage(string.format("[TBG] Обнаружен телепорт (%.1f м)! Авто-инвайт (/sinv) ОСТАНОВЛЕН.", dist), 0xFF4444)
+    sampAddChatMessage(string.format("[TBG] ГЋГЎГ­Г Г°ГіГ¦ГҐГ­ ГІГҐГ«ГҐГЇГ®Г°ГІ (%.1f Г¬)! ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ (/sinv) ГЋГ‘Г’ГЂГЌГЋГ‚Г‹Г…ГЌ.", dist), 0xFF4444)
 end
 
 local function is_invite_declined_text(text)
     if not text then return false end
     local clean = text:gsub("{.-}", ""):lower()
-    if clean:find("отказ", 1, true) or clean:find("отклон", 1, true) or clean:find("declin", 1, true) then
+    if clean:find("Г®ГІГЄГ Г§", 1, true) or clean:find("Г®ГІГЄГ«Г®Г­", 1, true) or clean:find("declin", 1, true) then
         return true
     end
-    if clean:find("приглашен", 1, true) and (clean:find(" n", 1, true) or clean:find("«n»", 1, true) or clean:find("[n]", 1, true)) then
+    if clean:find("ГЇГ°ГЁГЈГ«Г ГёГҐГ­", 1, true) and (clean:find(" n", 1, true) or clean:find("В«nВ»", 1, true) or clean:find("[n]", 1, true)) then
         return true
     end
     return false
@@ -272,7 +272,7 @@ local function has_decline_3d_text(ped, playerId)
                     or (x and y and z and getDistanceBetweenCoords3d(px, py, pz, x, y, z) <= 3.2)
                 if near_ped then
                     local clean = text:gsub("{.-}", ""):lower()
-                    if clean:find("отказ", 1, true) or clean:find("отклон", 1, true) or clean:find("предложен", 1, true) then
+                    if clean:find("Г®ГІГЄГ Г§", 1, true) or clean:find("Г®ГІГЄГ«Г®Г­", 1, true) or clean:find("ГЇГ°ГҐГ¤Г«Г®Г¦ГҐГ­", 1, true) then
                         if not nick or clean:find(nick:lower(), 1, true) or near_ped then
                             return true
                         end
@@ -288,7 +288,7 @@ local binding_mode = false
 local bind_step    = 0
 local temp_k1      = 0
 
--- Состав семьи (обновляется при парсинге /offfmembers по кнопке)
+-- Г‘Г®Г±ГІГ Гў Г±ГҐГ¬ГјГЁ (Г®ГЎГ­Г®ГўГ«ГїГҐГІГ±Гї ГЇГ°ГЁ ГЇГ Г°Г±ГЁГ­ГЈГҐ /offfmembers ГЇГ® ГЄГ­Г®ГЇГЄГҐ)
 local members = {}
 local last_offfmembers_time = 0
 local suppress_roster_dialog_once = false
@@ -301,10 +301,10 @@ local my_nick_cached = nil
 local pending_rank_fallback = nil -- {name, rank, expires}
 local tg_last_sent_time = 0
 
--- Состояние UI
+-- Г‘Г®Г±ГІГ®ГїГ­ГЁГҐ UI
 local window_state   = imgui.new.bool(false)
 local show_roster_view = false
-local active_tab     = 1 -- 1: Оружие, 2: Семья, 3: Авто-еда, 4: Авто-инвайт 5+
+local active_tab     = 1 -- 1: ГЋГ°ГіГ¦ГЁГҐ, 2: Г‘ГҐГ¬ГјГї, 3: ГЂГўГІГ®-ГҐГ¤Г , 4: ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ 5+
 
 local w_new_buf      = imgui.new.char[128]("")
 local w_edit_idx     = -1
@@ -336,7 +336,7 @@ local tg_chat_buf    = imgui.new.char[64](cfg.tg_chat_id)
 local tg_cool_int    = imgui.new.int(cfg.tg_cooldown_sec)
 
 local function print_startup_messages()
-    sampAddChatMessage("TBG скрипт запущен Активация /tbg", 0xFF0000)
+    sampAddChatMessage("TBG Г±ГЄГ°ГЁГЇГІ Г§Г ГЇГіГ№ГҐГ­ ГЂГЄГІГЁГўГ Г¶ГЁГї /tbg", 0xFF0000)
 end
 
 local function set_cursor_visible(enable)
@@ -439,15 +439,15 @@ end
 
 local function get_rank_title(rank)
     local titles = {
-        [1]  = "Новичок",
-        [2]  = "Шнырь",
-        [3]  = "Свояк",
-        [4]  = "Боец",
-        [5]  = "Старший",
-        [6]  = "Заместитель",
-        [7]  = "Босс",
+        [1]  = "ГЌГ®ГўГЁГ·Г®ГЄ",
+        [2]  = "ГГ­Г»Г°Гј",
+        [3]  = "Г‘ГўГ®ГїГЄ",
+        [4]  = "ГЃГ®ГҐГ¶",
+        [5]  = "Г‘ГІГ Г°ГёГЁГ©",
+        [6]  = "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј",
+        [7]  = "ГЃГ®Г±Г±",
     }
-    return titles[rank] or ("Ранг " .. tostring(rank))
+    return titles[rank] or ("ГђГ Г­ГЈ " .. tostring(rank))
 end
 
 local function is_boss()
@@ -511,7 +511,7 @@ end
 local function request_offfmembers(silent)
     if not can_check_offfmembers() then
         if not silent then
-            sampAddChatMessage("[TBG] Доступ к составу семьи открывается с 6 ранга.", 0xFF4444)
+            sampAddChatMessage("[TBG] Г„Г®Г±ГІГіГЇ ГЄ Г±Г®Г±ГІГ ГўГі Г±ГҐГ¬ГјГЁ Г®ГІГЄГ°Г»ГўГ ГҐГІГ±Гї Г± 6 Г°Г Г­ГЈГ .", 0xFF4444)
         end
         return
     end
@@ -554,8 +554,8 @@ local function try_update_my_rank_from_line(line)
     if not my_nick_cached or my_nick_cached == "" then return false end
 
     if clean:lower():find(my_nick_cached:lower(), 1, true) then
-        local r_num = clean:match("[Рр]анг[^%d]*(%d+)")
-                   or clean:match("[Рр]одств[^%d]*(%d+)")
+        local r_num = clean:match("[ГђГ°]Г Г­ГЈ[^%d]*(%d+)")
+                   or clean:match("[ГђГ°]Г®Г¤Г±ГІГў[^%d]*(%d+)")
                    or clean:match("%s(%d)%s*%(")
                    or clean:match("%[(%d)%]")
                    or clean:match("\t(%d)%D")
@@ -579,11 +579,11 @@ local function try_parse_family_salary(text)
     if not text then return false end
     local clean = text:gsub("{.-}", ""):gsub("[%z\1-\31]", " ")
     local lower = clean:lower()
-    if lower:find("зарплат", 1, true) or lower:find("salary", 1, true) then
-        local after_label = clean:match("[Зз][аa][рр][пп][лп][аa][тт][аa]?[^%d%$]*(.+)") or clean
+    if lower:find("Г§Г Г°ГЇГ«Г ГІ", 1, true) or lower:find("salary", 1, true) then
+        local after_label = clean:match("[Г‡Г§][Г a][Г°Г°][ГЇГЇ][Г«ГЇ][Г a][ГІГІ][Г a]?[^%d%$]*(.+)") or clean
         local amount = after_label:match("%$%s*([%d%s%.%,]+)")
                     or after_label:match("([%d%s%.%,]+)%s*%$")
-                    or after_label:match("([%d%s%.%,]+)%s*вирт")
+                    or after_label:match("([%d%s%.%,]+)%s*ГўГЁГ°ГІ")
                     or clean:match("%$%s*([%d%s%.%,]+)")
                     or clean:match("([%d%s%.%,]+)%s*%$")
         if amount then
@@ -602,7 +602,7 @@ local function is_valid_nick(nick)
     if not nick or #nick < 3 or #nick > 24 then return false end
     if not nick:match("^[A-Za-z][A-Za-z0-9_]*$") then return false end
     local lower = nick:lower()
-    if lower == "ранг" or lower == "rank" or lower == "игрок" or lower == "ник" or lower == "статус" or lower == "онлайн" or lower == "оффлайн" or lower == "offline" or lower == "online" then
+    if lower == "Г°Г Г­ГЈ" or lower == "rank" or lower == "ГЁГЈГ°Г®ГЄ" or lower == "Г­ГЁГЄ" or lower == "Г±ГІГ ГІГіГ±" or lower == "Г®Г­Г«Г Г©Г­" or lower == "Г®ГґГґГ«Г Г©Г­" or lower == "offline" or lower == "online" then
         return false
     end
     return true
@@ -654,14 +654,14 @@ end
 
 local function promote_member(idx)
     if not can_manage_members() then
-        sampAddChatMessage("[TBG] Изменять ранги и кикать можно с 6 ранга.", 0xFF4444)
+        sampAddChatMessage("[TBG] Г€Г§Г¬ГҐГ­ГїГІГј Г°Г Г­ГЈГЁ ГЁ ГЄГЁГЄГ ГІГј Г¬Г®Г¦Г­Г® Г± 6 Г°Г Г­ГЈГ .", 0xFF4444)
         return
     end
     local m = members[idx]
     if not m then return end
     local max_allowed = is_boss() and 7 or 6
     if m.rank >= max_allowed then
-        sampAddChatMessage("[TBG] Нельзя повысить выше " .. tostring(max_allowed) .. " ранга.", 0xFFAA00)
+        sampAddChatMessage("[TBG] ГЌГҐГ«ГјГ§Гї ГЇГ®ГўГ»Г±ГЁГІГј ГўГ»ГёГҐ " .. tostring(max_allowed) .. " Г°Г Г­ГЈГ .", 0xFFAA00)
         return
     end
     local new_rank = m.rank + 1
@@ -671,17 +671,17 @@ end
 
 local function demote_member(idx)
     if not can_manage_members() then
-        sampAddChatMessage("[TBG] Изменять ранги и кикать можно с 6 ранга.", 0xFF4444)
+        sampAddChatMessage("[TBG] Г€Г§Г¬ГҐГ­ГїГІГј Г°Г Г­ГЈГЁ ГЁ ГЄГЁГЄГ ГІГј Г¬Г®Г¦Г­Г® Г± 6 Г°Г Г­ГЈГ .", 0xFF4444)
         return
     end
     local m = members[idx]
     if not m then return end
     if not is_boss() and m.rank >= cfg.manage_rank then
-        sampAddChatMessage("[TBG] Заместитель (6 ранг) не может понижать равных или высших по рангу.", 0xFF4444)
+        sampAddChatMessage("[TBG] Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј (6 Г°Г Г­ГЈ) Г­ГҐ Г¬Г®Г¦ГҐГІ ГЇГ®Г­ГЁГ¦Г ГІГј Г°Г ГўГ­Г»Гµ ГЁГ«ГЁ ГўГ»Г±ГёГЁГµ ГЇГ® Г°Г Г­ГЈГі.", 0xFF4444)
         return
     end
     if m.rank <= 1 then
-        sampAddChatMessage("[TBG] Минимальный ранг уже установлен (1).", 0xFFAA00)
+        sampAddChatMessage("[TBG] ГЊГЁГ­ГЁГ¬Г Г«ГјГ­Г»Г© Г°Г Г­ГЈ ГіГ¦ГҐ ГіГ±ГІГ Г­Г®ГўГ«ГҐГ­ (1).", 0xFFAA00)
         return
     end
     local new_rank = m.rank - 1
@@ -691,13 +691,13 @@ end
 
 local function kick_member(idx)
     if not can_manage_members() then
-        sampAddChatMessage("[TBG] Кикать участников можно с 6 ранга.", 0xFF4444)
+        sampAddChatMessage("[TBG] ГЉГЁГЄГ ГІГј ГіГ·Г Г±ГІГ­ГЁГЄГ®Гў Г¬Г®Г¦Г­Г® Г± 6 Г°Г Г­ГЈГ .", 0xFF4444)
         return
     end
     local m = members[idx]
     if not m then return end
     if not is_boss() and m.rank >= cfg.manage_rank then
-        sampAddChatMessage("[TBG] Заместитель (6 ранг) не может кикать участников 6+ ранга.", 0xFF4444)
+        sampAddChatMessage("[TBG] Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј (6 Г°Г Г­ГЈ) Г­ГҐ Г¬Г®Г¦ГҐГІ ГЄГЁГЄГ ГІГј ГіГ·Г Г±ГІГ­ГЁГЄГ®Гў 6+ Г°Г Г­ГЈГ .", 0xFF4444)
         return
     end
     local kicked_name = m.name
@@ -708,11 +708,11 @@ local function kick_member(idx)
     elseif selected_member_idx > idx then
         selected_member_idx = selected_member_idx - 1
     end
-    sampAddChatMessage("[TBG] Исключён из семьи: " .. kicked_name, 0xFF4444)
+    sampAddChatMessage("[TBG] Г€Г±ГЄГ«ГѕГ·ВёГ­ ГЁГ§ Г±ГҐГ¬ГјГЁ: " .. kicked_name, 0xFF4444)
 end
 
 local function get_key_name(vk)
-    if vk == 0 then return "Нет" end
+    if vk == 0 then return "ГЌГҐГІ" end
     local names = {
         [0x08]="Backspace", [0x09]="Tab", [0x10]="Shift", [0x11]="Ctrl", [0x12]="Alt",
         [0x20]="Space", [0x70]="F1", [0x71]="F2", [0x72]="F3", [0x73]="F4", [0x74]="F5",
@@ -742,11 +742,11 @@ end
 
 local function run_weapon_commands()
     if weapon_running then
-        sampAddChatMessage("[TBG] Выдача оружия уже выполняется!", 0xFF4444)
+        sampAddChatMessage("[TBG] Г‚Г»Г¤Г Г·Г  Г®Г°ГіГ¦ГЁГї ГіГ¦ГҐ ГўГ»ГЇГ®Г«Г­ГїГҐГІГ±Гї!", 0xFF4444)
         return
     end
     if #cfg.weapon_commands == 0 then
-        sampAddChatMessage("[TBG] Список команд выдачи пуст. Настройте в /tbg", 0xFF4444)
+        sampAddChatMessage("[TBG] Г‘ГЇГЁГ±Г®ГЄ ГЄГ®Г¬Г Г­Г¤ ГўГ»Г¤Г Г·ГЁ ГЇГіГ±ГІ. ГЌГ Г±ГІГ°Г®Г©ГІГҐ Гў /tbg", 0xFF4444)
         return
     end
     weapon_running = true
@@ -780,21 +780,21 @@ end
 local function is_hunger_text(text)
     if not text then return false end
     local lower = text:lower()
-    return lower:find("проголодались")
-        or lower:find("хотите есть")
-        or lower:find("голод")
+    return lower:find("ГЇГ°Г®ГЈГ®Г«Г®Г¤Г Г«ГЁГ±Гј")
+        or lower:find("ГµГ®ГІГЁГІГҐ ГҐГ±ГІГј")
+        or lower:find("ГЈГ®Г«Г®Г¤")
         or lower:find("hungry")
 end
 
 local function is_no_food_text(text)
     if not text then return false end
     local lower = text:lower()
-    return lower:find("нет еды")
-        or lower:find("нет порц")
-        or lower:find("закончи")
-        or lower:find("немає")
-        or lower:find("недостаточно")
-        or lower:find("пусто")
+    return lower:find("Г­ГҐГІ ГҐГ¤Г»")
+        or lower:find("Г­ГҐГІ ГЇГ®Г°Г¶")
+        or lower:find("Г§Г ГЄГ®Г­Г·ГЁ")
+        or lower:find("Г­ГҐГ¬Г Вє")
+        or lower:find("Г­ГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г®")
+        or lower:find("ГЇГіГ±ГІГ®")
 end
 
 local function url_encode_utf8(str)
@@ -814,7 +814,7 @@ local function send_tg_message(msg_text, force)
     local chat_id = (cfg.tg_chat_id or ""):match("^%s*(.-)%s*$")
     if token == "" or chat_id == "" then
         if force then
-            sampAddChatMessage("[TBG] Укажите Bot Token и Chat ID в разделе «Telegram».", 0xFF4444)
+            sampAddChatMessage("[TBG] Г“ГЄГ Г¦ГЁГІГҐ Bot Token ГЁ Chat ID Гў Г°Г Г§Г¤ГҐГ«ГҐ В«TelegramВ».", 0xFF4444)
         end
         return
     end
@@ -833,11 +833,11 @@ local function send_tg_message(msg_text, force)
         if ok and requests then
             local req_ok, resp = pcall(requests.get, url)
             if not req_ok then
-                sampAddChatMessage("[TBG] TG ошибка (requests): " .. tostring(resp), 0xFF4444)
+                sampAddChatMessage("[TBG] TG Г®ГёГЁГЎГЄГ  (requests): " .. tostring(resp), 0xFF4444)
             elseif resp and resp.status_code and resp.status_code ~= 200 then
                 sampAddChatMessage("[TBG] TG HTTP " .. tostring(resp.status_code) .. ": " .. tostring(resp.text or ""), 0xFF4444)
             elseif force then
-                sampAddChatMessage("[TBG] TG: сообщение успешно отправлено (requests).", 0x00FF88)
+                sampAddChatMessage("[TBG] TG: Г±Г®Г®ГЎГ№ГҐГ­ГЁГҐ ГіГ±ГЇГҐГёГ­Г® Г®ГІГЇГ°Г ГўГ«ГҐГ­Г® (requests).", 0x00FF88)
             end
         else
             local ps_cmd = string.format(
@@ -858,13 +858,13 @@ local function send_tg_message(msg_text, force)
                 res = res:match("^%s*(.-)%s*$") or ""
                 if res == "OK" then
                     if force then
-                        sampAddChatMessage("[TBG] TG: сообщение успешно отправлено!", 0x00FF88)
+                        sampAddChatMessage("[TBG] TG: Г±Г®Г®ГЎГ№ГҐГ­ГЁГҐ ГіГ±ГЇГҐГёГ­Г® Г®ГІГЇГ°Г ГўГ«ГҐГ­Г®!", 0x00FF88)
                     end
                 elseif res ~= "" then
-                    sampAddChatMessage("[TBG] TG ошибка: " .. res, 0xFF4444)
+                    sampAddChatMessage("[TBG] TG Г®ГёГЁГЎГЄГ : " .. res, 0xFF4444)
                 end
             elseif force then
-                sampAddChatMessage("[TBG] TG: нет ответа от PowerShell (проверьте интернет/антивирус).", 0xFFAA00)
+                sampAddChatMessage("[TBG] TG: Г­ГҐГІ Г®ГІГўГҐГІГ  Г®ГІ PowerShell (ГЇГ°Г®ГўГҐГ°ГјГІГҐ ГЁГ­ГІГҐГ°Г­ГҐГІ/Г Г­ГІГЁГўГЁГ°ГіГ±).", 0xFFAA00)
             end
         end
     end)
@@ -873,36 +873,36 @@ end
 local function is_container_robbery_text(text)
     if not text then return false end
     local clean = text:gsub("{.-}", ""):lower()
-    if clean:find("начался ивент семей", 1, true) and clean:find("контейнер", 1, true) then
+    if clean:find("Г­Г Г·Г Г«Г±Гї ГЁГўГҐГ­ГІ Г±ГҐГ¬ГҐГ©", 1, true) and clean:find("ГЄГ®Г­ГІГҐГ©Г­ГҐГ°", 1, true) then
         return true
     end
-    if clean:find("контейнеры в несолько зонах", 1, true)
-        or clean:find("контейнеры в несколько зонах", 1, true)
-        or clean:find("контейнеры в нескольких зонах", 1, true) then
+    if clean:find("ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г» Гў Г­ГҐГ±Г®Г«ГјГЄГ® Г§Г®Г­Г Гµ", 1, true)
+        or clean:find("ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г» Гў Г­ГҐГ±ГЄГ®Г«ГјГЄГ® Г§Г®Г­Г Гµ", 1, true)
+        or clean:find("ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г» Гў Г­ГҐГ±ГЄГ®Г«ГјГЄГЁГµ Г§Г®Г­Г Гµ", 1, true) then
         return true
     end
-    local has_container = clean:find("контейнер") or clean:find("container")
-    local has_event = clean:find("ограб")
-        or clean:find("начал")
-        or clean:find("начинает")
-        or clean:find("ивент")
-        or clean:find("войн")
-        or clean:find("аукцион")
-        or clean:find("порт")
-        or clean:find("битв")
-        or clean:find("сбор")
+    local has_container = clean:find("ГЄГ®Г­ГІГҐГ©Г­ГҐГ°") or clean:find("container")
+    local has_event = clean:find("Г®ГЈГ°Г ГЎ")
+        or clean:find("Г­Г Г·Г Г«")
+        or clean:find("Г­Г Г·ГЁГ­Г ГҐГІ")
+        or clean:find("ГЁГўГҐГ­ГІ")
+        or clean:find("ГўГ®Г©Г­")
+        or clean:find("Г ГіГЄГ¶ГЁГ®Г­")
+        or clean:find("ГЇГ®Г°ГІ")
+        or clean:find("ГЎГЁГІГў")
+        or clean:find("Г±ГЎГ®Г°")
     return has_container and has_event
 end
 
 local reconnecting = false
 local function reconnect_to_server(delay_sec)
     if reconnecting then
-        sampAddChatMessage("[TBG] Перезаход уже выполняется...", 0xFFAA00)
+        sampAddChatMessage("[TBG] ГЏГҐГ°ГҐГ§Г ГµГ®Г¤ ГіГ¦ГҐ ГўГ»ГЇГ®Г«Г­ГїГҐГІГ±Гї...", 0xFFAA00)
         return
     end
     local ip, port = sampGetCurrentServerAddress()
     if not ip or ip == "" or not port or port == 0 then
-        sampAddChatMessage("[TBG] Не удалось получить адрес текущего сервера.", 0xFF4444)
+        sampAddChatMessage("[TBG] ГЌГҐ ГіГ¤Г Г«Г®Г±Гј ГЇГ®Г«ГіГ·ГЁГІГј Г Г¤Г°ГҐГ± ГІГҐГЄГіГ№ГҐГЈГ® Г±ГҐГ°ГўГҐГ°Г .", 0xFF4444)
         return
     end
     reconnecting = true
@@ -911,7 +911,7 @@ local function reconnect_to_server(delay_sec)
     if wait_sec > 60 then wait_sec = 60 end
 
     lua_thread.create(function()
-        sampAddChatMessage(string.format("[TBG] Перезаход на %s:%d через %d сек...", ip, port, wait_sec), 0x00FF88)
+        sampAddChatMessage(string.format("[TBG] ГЏГҐГ°ГҐГ§Г ГµГ®Г¤ Г­Г  %s:%d Г·ГҐГ°ГҐГ§ %d Г±ГҐГЄ...", ip, port, wait_sec), 0x00FF88)
         if sampDisconnectWithReason then
             sampDisconnectWithReason(0)
         elseif sampSetGamestate then
@@ -965,7 +965,7 @@ local function parse_member_line(line, allow_loose)
             local nick = cols[1]:match("([A-Za-z][A-Za-z0-9_]+)")
             local r_str = cols[2]:match("(%d+)")
             local act = cols[3] or (cols[2]:match("^%d+%s*(.+)$")) or "-"
-            local is_on = not (act:lower():find("офф") or act:lower():find("off") or act:lower():find("назад") or act:lower():find("вчера") or act:lower():find("дн") or act:lower():find("час"))
+            local is_on = not (act:lower():find("Г®ГґГґ") or act:lower():find("off") or act:lower():find("Г­Г Г§Г Г¤") or act:lower():find("ГўГ·ГҐГ°Г ") or act:lower():find("Г¤Г­") or act:lower():find("Г·Г Г±"))
             if upsert_member(nick, tonumber(r_str), act, is_on) then
                 return true
             end
@@ -977,21 +977,21 @@ local function parse_member_line(line, allow_loose)
         nick, rank_num, rest = clean:match("([A-Za-z][A-Za-z0-9_]+)%s+%[(%d+)%]%s*(.*)")
     end
     if not nick then
-        nick, rank_num, rest = clean:match("([A-Za-z][A-Za-z0-9_]+)%s*[:%-|]%s*Ранг:?%s*(%d+)%s*(.*)")
+        nick, rank_num, rest = clean:match("([A-Za-z][A-Za-z0-9_]+)%s*[:%-|]%s*ГђГ Г­ГЈ:?%s*(%d+)%s*(.*)")
     end
     if not nick then
-        nick, rank_num, rest = clean:match("([A-Za-z][A-Za-z0-9_]+)%s*[-|:]%s*(%d+)%s*ранг%s*(.*)")
+        nick, rank_num, rest = clean:match("([A-Za-z][A-Za-z0-9_]+)%s*[-|:]%s*(%d+)%s*Г°Г Г­ГЈ%s*(.*)")
     end
     if allow_loose and not nick then
         nick = clean:match("([A-Za-z][A-Za-z0-9_]+)")
-        rank_num = clean:match("[Рр]анг[^%d]*(%d+)") or clean:match("[%[%s](%d+)[%]%s]")
+        rank_num = clean:match("[ГђГ°]Г Г­ГЈ[^%d]*(%d+)") or clean:match("[%[%s](%d+)[%]%s]")
         rest = clean
     end
 
     if nick and rank_num then
         local r = tonumber(rank_num) or 1
         local act = (rest and rest:match("%S")) and rest:match("^%s*(.-)%s*$") or "-"
-        local is_on = not (act:lower():find("офф") or act:lower():find("off") or act:lower():find("назад") or act:lower():find("вчера") or act:lower():find("дн"))
+        local is_on = not (act:lower():find("Г®ГґГґ") or act:lower():find("off") or act:lower():find("Г­Г Г§Г Г¤") or act:lower():find("ГўГ·ГҐГ°Г ") or act:lower():find("Г¤Г­"))
         return upsert_member(nick, r, act, is_on)
     end
     return false
@@ -1004,10 +1004,10 @@ function sampev.onServerMessage(_, text)
     if pending_rank_fallback then
         if os.clock() > (pending_rank_fallback.expires or 0) then
             pending_rank_fallback = nil
-        elseif msg_clean:find("игрок не найден", 1, true)
-            or msg_clean:find("игрока не найден", 1, true)
+        elseif msg_clean:find("ГЁГЈГ°Г®ГЄ Г­ГҐ Г­Г Г©Г¤ГҐГ­", 1, true)
+            or msg_clean:find("ГЁГЈГ°Г®ГЄГ  Г­ГҐ Г­Г Г©Г¤ГҐГ­", 1, true)
             or msg_clean:find("player not found", 1, true)
-            or msg_clean:find("не найден в игре", 1, true) then
+            or msg_clean:find("Г­ГҐ Г­Г Г©Г¤ГҐГ­ Гў ГЁГЈГ°ГҐ", 1, true) then
             local pending = pending_rank_fallback
             pending_rank_fallback = nil
             sampSendChat(string.format("/offfgiverank %s %d", pending.name, pending.rank))
@@ -1017,8 +1017,8 @@ function sampev.onServerMessage(_, text)
 
     if is_container_robbery_text(text) then
         local container_alert = table.concat({
-            "Война за контейнеры началась!",
-            "Всем приготовится берем оружие нарко тачки семейные все направляются на пистолет который появился на карте,чтобы начать загружать ящики из контейнера  в транспортное средство исп команду /loadfamily за успешное ограбление состав получает премии зарплату повышение."
+            "Г‚Г®Г©Г­Г  Г§Г  ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г» Г­Г Г·Г Г«Г Г±Гј!",
+            "Г‚Г±ГҐГ¬ ГЇГ°ГЁГЈГ®ГІГ®ГўГЁГІГ±Гї ГЎГҐГ°ГҐГ¬ Г®Г°ГіГ¦ГЁГҐ Г­Г Г°ГЄГ® ГІГ Г·ГЄГЁ Г±ГҐГ¬ГҐГ©Г­Г»ГҐ ГўГ±ГҐ Г­Г ГЇГ°Г ГўГ«ГїГѕГІГ±Гї Г­Г  ГЇГЁГ±ГІГ®Г«ГҐГІ ГЄГ®ГІГ®Г°Г»Г© ГЇГ®ГїГўГЁГ«Г±Гї Г­Г  ГЄГ Г°ГІГҐ,Г·ГІГ®ГЎГ» Г­Г Г·Г ГІГј Г§Г ГЈГ°ГіГ¦Г ГІГј ГїГ№ГЁГЄГЁ ГЁГ§ ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г   Гў ГІГ°Г Г­Г±ГЇГ®Г°ГІГ­Г®ГҐ Г±Г°ГҐГ¤Г±ГІГўГ® ГЁГ±ГЇ ГЄГ®Г¬Г Г­Г¤Гі /loadfamily Г§Г  ГіГ±ГЇГҐГёГ­Г®ГҐ Г®ГЈГ°Г ГЎГ«ГҐГ­ГЁГҐ Г±Г®Г±ГІГ Гў ГЇГ®Г«ГіГ·Г ГҐГІ ГЇГ°ГҐГ¬ГЁГЁ Г§Г Г°ГЇГ«Г ГІГі ГЇГ®ГўГ»ГёГҐГ­ГЁГҐ."
         }, "\n")
         send_tg_message(container_alert, false)
     end
@@ -1039,7 +1039,7 @@ function sampev.onServerMessage(_, text)
     local parsed = parse_member_line(text, loose)
     if os.clock() < silent_chat_until then
         local lower = (text or ""):lower()
-        if parsed or my_rank_updated or lower:find("offfmembers") or lower:find("fmembers") or lower:find("состав") or lower:find("члены семьи") or lower:find("ранг") or lower:find("родств") then
+        if parsed or my_rank_updated or lower:find("offfmembers") or lower:find("fmembers") or lower:find("Г±Г®Г±ГІГ Гў") or lower:find("Г·Г«ГҐГ­Г» Г±ГҐГ¬ГјГЁ") or lower:find("Г°Г Г­ГЈ") or lower:find("Г°Г®Г¤Г±ГІГў") then
             return false
         end
     end
@@ -1047,7 +1047,7 @@ end
 
 function sampev.onSetPlayerChatBubble(playerId, color, distance, duration, message)
     local clean = (message or ""):gsub("{.-}", ""):lower()
-    if clean:find("отказ", 1, true) or clean:find("отклон", 1, true) or clean:find("предложен", 1, true) then
+    if clean:find("Г®ГІГЄГ Г§", 1, true) or clean:find("Г®ГІГЄГ«Г®Г­", 1, true) or clean:find("ГЇГ°ГҐГ¤Г«Г®Г¦ГҐГ­", 1, true) then
         declined_invite_ids[playerId] = true
     end
 end
@@ -1058,7 +1058,7 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
     end
 
     local title_clean = (title or ""):gsub("{.-}", ""):lower()
-    local is_roster_title = title_clean:find("состав") or title_clean:find("member") or title_clean:find("семь") or title_clean:find("ранг") or title_clean:find("родств")
+    local is_roster_title = title_clean:find("Г±Г®Г±ГІГ Гў") or title_clean:find("member") or title_clean:find("Г±ГҐГ¬Гј") or title_clean:find("Г°Г Г­ГЈ") or title_clean:find("Г°Г®Г¤Г±ГІГў")
     local in_fmembers_dlg = os.clock() < expect_fmembers_until
     local is_members_dlg = is_roster_title or (os.clock() < expect_roster_response_until) or in_fmembers_dlg
     local parsed_any = false
@@ -1163,13 +1163,13 @@ local function draw_sidebar_item(id, label)
     local lock_msg = nil
     if id == 2 and not can_check_offfmembers() then
         locked = true
-        lock_msg = "[TBG] Доступ к разделу «Семья 6+» открывается с 6 ранга."
+        lock_msg = "[TBG] Г„Г®Г±ГІГіГЇ ГЄ Г°Г Г§Г¤ГҐГ«Гі В«Г‘ГҐГ¬ГјГї 6+В» Г®ГІГЄГ°Г»ГўГ ГҐГІГ±Гї Г± 6 Г°Г Г­ГЈГ ."
     elseif id == 4 and not can_use_invite() then
         locked = true
-        lock_msg = "[TBG] Доступ к разделу «Авто-инвайт 5+» открывается с 5 ранга."
+        lock_msg = "[TBG] Г„Г®Г±ГІГіГЇ ГЄ Г°Г Г§Г¤ГҐГ«Гі В«ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ 5+В» Г®ГІГЄГ°Г»ГўГ ГҐГІГ±Гї Г± 5 Г°Г Г­ГЈГ ."
     elseif id == 5 and not is_tg_owner() then
         locked = true
-        lock_msg = "[TBG] Доступ к разделу «Telegram» есть только у Maksim_Lordeckiy."
+        lock_msg = "[TBG] Г„Г®Г±ГІГіГЇ ГЄ Г°Г Г§Г¤ГҐГ«Гі В«TelegramВ» ГҐГ±ГІГј ГІГ®Г«ГјГЄГ® Гі Maksim_Lordeckiy."
     end
 
     local selected = (not show_roster_view) and (active_tab == id)
@@ -1214,10 +1214,10 @@ imgui.OnFrame(function() return window_state[0] end, function()
     imgui.SetNextWindowSize(imgui.ImVec2(730, 510), imgui.Cond.FirstUseEver)
 
     local flags = imgui.WindowFlags.NoCollapse + imgui.WindowFlags.NoResize
-    if imgui.Begin(u8"TBG Evolve  |  Панель управления", window_state, flags) then
-        if imgui.Button(u8"Состав", imgui.ImVec2(115, 28)) then
+    if imgui.Begin(u8"TBG Evolve  |  ГЏГ Г­ГҐГ«Гј ГіГЇГ°Г ГўГ«ГҐГ­ГЁГї", window_state, flags) then
+        if imgui.Button(u8"Г‘Г®Г±ГІГ Гў", imgui.ImVec2(115, 28)) then
             if not can_check_offfmembers() then
-                sampAddChatMessage("[TBG] Доступ к составу семьи открывается с 6 ранга.", 0xFF4444)
+                sampAddChatMessage("[TBG] Г„Г®Г±ГІГіГЇ ГЄ Г±Г®Г±ГІГ ГўГі Г±ГҐГ¬ГјГЁ Г®ГІГЄГ°Г»ГўГ ГҐГІГ±Гї Г± 6 Г°Г Г­ГЈГ .", 0xFF4444)
             else
                 show_roster_view = not show_roster_view
                 if show_roster_view and #members == 0 then
@@ -1226,15 +1226,15 @@ imgui.OnFrame(function() return window_state[0] end, function()
             end
         end
         imgui.SameLine()
-        imgui.TextColored(imgui.ImVec4(0.78, 0.78, 0.84, 1.0), string.format(u8"Ваш ранг: %d (%s)  |  Ваша зарплата: %s", cfg.my_rank, u8(get_rank_title(cfg.my_rank)), u8(cfg.family_salary or "0$")))
+        imgui.TextColored(imgui.ImVec4(0.78, 0.78, 0.84, 1.0), string.format(u8"Г‚Г Гё Г°Г Г­ГЈ: %d (%s)  |  Г‚Г ГёГ  Г§Г Г°ГЇГ«Г ГІГ : %s", cfg.my_rank, u8(get_rank_title(cfg.my_rank)), u8(cfg.family_salary or "0$")))
 
         imgui.Separator()
 
         imgui.BeginChild("tbg_sidebar", imgui.ImVec2(180, 0), true)
-        draw_sidebar_item(1, "Оружие")
-        draw_sidebar_item(2, "Семья 6+")
-        draw_sidebar_item(3, "Авто-еда")
-        draw_sidebar_item(4, "Авто-инвайт 5+")
+        draw_sidebar_item(1, "ГЋГ°ГіГ¦ГЁГҐ")
+        draw_sidebar_item(2, "Г‘ГҐГ¬ГјГї 6+")
+        draw_sidebar_item(3, "ГЂГўГІГ®-ГҐГ¤Г ")
+        draw_sidebar_item(4, "ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ 5+")
         draw_sidebar_item(5, "Telegram")
         imgui.EndChild()
 
@@ -1252,29 +1252,29 @@ imgui.OnFrame(function() return window_state[0] end, function()
         imgui.BeginChild("tbg_content", imgui.ImVec2(0, 0), true)
 
         if show_roster_view then
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"СОСТАВ СЕМЬИ")
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"Г‘ГЋГ‘Г’ГЂГ‚ Г‘Г…ГЊГњГ€")
             imgui.SameLine()
-            if imgui.Button(u8"Обновить (/offfmembers)", imgui.ImVec2(175, 25)) then
+            if imgui.Button(u8"ГЋГЎГ­Г®ГўГЁГІГј (/offfmembers)", imgui.ImVec2(175, 25)) then
                 request_offfmembers(false)
             end
 
             if not can_check_offfmembers() then
-                imgui.TextColored(imgui.ImVec4(1.0, 0.35, 0.35, 1.0), u8"Доступ к списку /offfmembers открывается с 6 ранга.")
+                imgui.TextColored(imgui.ImVec4(1.0, 0.35, 0.35, 1.0), u8"Г„Г®Г±ГІГіГЇ ГЄ Г±ГЇГЁГ±ГЄГі /offfmembers Г®ГІГЄГ°Г»ГўГ ГҐГІГ±Гї Г± 6 Г°Г Г­ГЈГ .")
             end
 
             imgui.PushItemWidth(240)
-            imgui.InputTextWithHint("##roster_q", u8"Поиск по нику...", roster_search, ffi.sizeof(roster_search))
+            imgui.InputTextWithHint("##roster_q", u8"ГЏГ®ГЁГ±ГЄ ГЇГ® Г­ГЁГЄГі...", roster_search, ffi.sizeof(roster_search))
             imgui.PopItemWidth()
 
             imgui.BeginChild("roster_table", imgui.ImVec2(0, 215), true)
             imgui.Columns(3, "roster_cols", true)
             imgui.SetColumnWidth(0, 175)
             imgui.SetColumnWidth(1, 145)
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"Игрок")
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"Г€ГЈГ°Г®ГЄ")
             imgui.NextColumn()
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"Ранг")
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"ГђГ Г­ГЈ")
             imgui.NextColumn()
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"Активность")
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"ГЂГЄГІГЁГўГ­Г®Г±ГІГј")
             imgui.NextColumn()
             imgui.Separator()
 
@@ -1298,52 +1298,52 @@ imgui.OnFrame(function() return window_state[0] end, function()
 
             if shown == 0 then
                 imgui.Spacing()
-                imgui.TextColored(imgui.ImVec4(0.65, 0.65, 0.70, 1.0), u8"Список пуст. Нажмите «Обновить (/offfmembers)».")
+                imgui.TextColored(imgui.ImVec4(0.65, 0.65, 0.70, 1.0), u8"Г‘ГЇГЁГ±Г®ГЄ ГЇГіГ±ГІ. ГЌГ Г¦Г¬ГЁГІГҐ В«ГЋГЎГ­Г®ГўГЁГІГј (/offfmembers)В».")
             end
             imgui.EndChild()
 
             imgui.Spacing()
             local sel_m = members[selected_member_idx]
             if sel_m then
-                imgui.Text(string.format(u8"Выбран: %s | Ранг: %d (%s)", sel_m.name, sel_m.rank, u8(get_rank_title(sel_m.rank))))
+                imgui.Text(string.format(u8"Г‚Г»ГЎГ°Г Г­: %s | ГђГ Г­ГЈ: %d (%s)", sel_m.name, sel_m.rank, u8(get_rank_title(sel_m.rank))))
                 if can_manage_members() then
-                    if imgui.Button(u8"Повысить", imgui.ImVec2(115, 26)) then
+                    if imgui.Button(u8"ГЏГ®ГўГ»Г±ГЁГІГј", imgui.ImVec2(115, 26)) then
                         promote_member(selected_member_idx)
                     end
                     imgui.SameLine()
-                    if imgui.Button(u8"Понизить", imgui.ImVec2(115, 26)) then
+                    if imgui.Button(u8"ГЏГ®Г­ГЁГ§ГЁГІГј", imgui.ImVec2(115, 26)) then
                         demote_member(selected_member_idx)
                     end
                     imgui.SameLine()
                     imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(0.55, 0.08, 0.10, 1.0))
-                    if imgui.Button(u8"Кикнуть", imgui.ImVec2(115, 26)) then
+                    if imgui.Button(u8"ГЉГЁГЄГ­ГіГІГј", imgui.ImVec2(115, 26)) then
                         kick_member(selected_member_idx)
                     end
                     imgui.PopStyleColor()
                 else
-                    imgui.TextColored(imgui.ImVec4(0.85, 0.45, 0.45, 1.0), u8"Действия доступны только с 6 ранга.")
+                    imgui.TextColored(imgui.ImVec4(0.85, 0.45, 0.45, 1.0), u8"Г„ГҐГ©Г±ГІГўГЁГї Г¤Г®Г±ГІГіГЇГ­Г» ГІГ®Г«ГјГЄГ® Г± 6 Г°Г Г­ГЈГ .")
                 end
             else
-                imgui.TextColored(imgui.ImVec4(0.70, 0.70, 0.75, 1.0), u8"Нажмите на строку игрока в списке, чтобы повысить, понизить или кикнуть.")
+                imgui.TextColored(imgui.ImVec4(0.70, 0.70, 0.75, 1.0), u8"ГЌГ Г¦Г¬ГЁГІГҐ Г­Г  Г±ГІГ°Г®ГЄГі ГЁГЈГ°Г®ГЄГ  Гў Г±ГЇГЁГ±ГЄГҐ, Г·ГІГ®ГЎГ» ГЇГ®ГўГ»Г±ГЁГІГј, ГЇГ®Г­ГЁГ§ГЁГІГј ГЁГ«ГЁ ГЄГЁГЄГ­ГіГІГј.")
             end
 
         elseif active_tab == 1 then
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"АВТОВЫДАЧА ОРУЖИЯ")
-            imgui.Text(u8"Клавиша активации: " .. u8(format_combo()))
-            if imgui.Button(u8"Изменить активацию", imgui.ImVec2(190, 30)) then
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"ГЂГ‚Г’ГЋГ‚Г›Г„ГЂГ—ГЂ ГЋГђГ“Г†Г€Гџ")
+            imgui.Text(u8"ГЉГ«Г ГўГЁГёГ  Г ГЄГІГЁГўГ Г¶ГЁГЁ: " .. u8(format_combo()))
+            if imgui.Button(u8"Г€Г§Г¬ГҐГ­ГЁГІГј Г ГЄГІГЁГўГ Г¶ГЁГѕ", imgui.ImVec2(190, 30)) then
                 binding_mode = true
                 bind_step = 1
                 window_state[0] = false
                 set_cursor_visible(false)
-                sampAddChatMessage("[TBG] Ожидаю новую клавишу. Esc — отмена.", 0xFF3333)
+                sampAddChatMessage("[TBG] ГЋГ¦ГЁГ¤Г Гѕ Г­Г®ГўГіГѕ ГЄГ«Г ГўГЁГёГі. Esc В— Г®ГІГ¬ГҐГ­Г .", 0xFF3333)
             end
             if binding_mode then
-                imgui.TextColored(imgui.ImVec4(1.0, 0.35, 0.35, 1.0), u8"Нажмите клавишу... Esc — отмена")
+                imgui.TextColored(imgui.ImVec4(1.0, 0.35, 0.35, 1.0), u8"ГЌГ Г¦Г¬ГЁГІГҐ ГЄГ«Г ГўГЁГёГі... Esc В— Г®ГІГ¬ГҐГ­Г ")
             end
             imgui.Separator()
 
             imgui.PushItemWidth(280)
-            if imgui.SliderInt(u8"Задержка##w", w_delay_int, 100, 3000, u8"%d мс") then
+            if imgui.SliderInt(u8"Г‡Г Г¤ГҐГ°Г¦ГЄГ ##w", w_delay_int, 100, 3000, u8"%d Г¬Г±") then
                 cfg.weapon_delay_ms = w_delay_int[0]
                 save_cfg()
             end
@@ -1352,10 +1352,10 @@ imgui.OnFrame(function() return window_state[0] end, function()
             imgui.Separator()
 
             imgui.PushItemWidth(315)
-            imgui.InputTextWithHint("##w_new", u8"Например: /fsafe sg 30", w_new_buf, ffi.sizeof(w_new_buf))
+            imgui.InputTextWithHint("##w_new", u8"ГЌГ ГЇГ°ГЁГ¬ГҐГ°: /fsafe sg 30", w_new_buf, ffi.sizeof(w_new_buf))
             imgui.PopItemWidth()
             imgui.SameLine()
-            if imgui.Button(u8"+ Добавить##w", imgui.ImVec2(115, 26)) then
+            if imgui.Button(u8"+ Г„Г®ГЎГ ГўГЁГІГј##w", imgui.ImVec2(115, 26)) then
                 local val = u8:decode(ffi.string(w_new_buf)):match("^%s*(.-)%s*$")
                 if val ~= "" then
                     table.insert(cfg.weapon_commands, val)
@@ -1372,7 +1372,7 @@ imgui.OnFrame(function() return window_state[0] end, function()
                     imgui.InputText("##w_ed_" .. i, w_edit_buf, ffi.sizeof(w_edit_buf))
                     imgui.PopItemWidth()
                     imgui.SameLine()
-                    if imgui.Button(u8"ОК##w_ok_" .. i, imgui.ImVec2(55, 24)) then
+                    if imgui.Button(u8"ГЋГЉ##w_ok_" .. i, imgui.ImVec2(55, 24)) then
                         local upd = u8:decode(ffi.string(w_edit_buf)):match("^%s*(.-)%s*$")
                         if upd ~= "" then
                             cfg.weapon_commands[i] = upd
@@ -1381,19 +1381,19 @@ imgui.OnFrame(function() return window_state[0] end, function()
                         w_edit_idx = -1
                     end
                     imgui.SameLine()
-                    if imgui.Button(u8"Отм.##w_cn_" .. i, imgui.ImVec2(65, 24)) then
+                    if imgui.Button(u8"ГЋГІГ¬.##w_cn_" .. i, imgui.ImVec2(65, 24)) then
                         w_edit_idx = -1
                     end
                 else
                     imgui.Text(string.format("%d. %s", i, u8(cmd)))
                     imgui.SameLine(300)
-                    if imgui.Button(u8"Изм.##w_e_" .. i, imgui.ImVec2(55, 24)) then
+                    if imgui.Button(u8"Г€Г§Г¬.##w_e_" .. i, imgui.ImVec2(55, 24)) then
                         w_edit_idx = i
                         ffi.copy(w_edit_buf, u8(cmd))
                     end
                     imgui.SameLine()
                     imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(0.45, 0.08, 0.10, 1.0))
-                    if imgui.Button(u8"Удал.##w_d_" .. i, imgui.ImVec2(65, 24)) then
+                    if imgui.Button(u8"Г“Г¤Г Г«.##w_d_" .. i, imgui.ImVec2(65, 24)) then
                         table.remove(cfg.weapon_commands, i)
                         save_cfg()
                         w_edit_idx = -1
@@ -1404,11 +1404,11 @@ imgui.OnFrame(function() return window_state[0] end, function()
             imgui.EndChild()
 
         elseif active_tab == 2 then
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"СЕМЬЯ 6+")
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"Г‘Г…ГЊГњГџ 6+")
             if not can_check_offfmembers() then
-                imgui.TextColored(imgui.ImVec4(1.0, 0.30, 0.35, 1.0), u8"Раздел доступен только с 6 ранга в семье.")
+                imgui.TextColored(imgui.ImVec4(1.0, 0.30, 0.35, 1.0), u8"ГђГ Г§Г¤ГҐГ« Г¤Г®Г±ГІГіГЇГҐГ­ ГІГ®Г«ГјГЄГ® Г± 6 Г°Г Г­ГЈГ  Гў Г±ГҐГ¬ГјГҐ.")
             else
-                if imgui.Checkbox(u8"Включить авто-отправку##ad", ad_active_bool) then
+                if imgui.Checkbox(u8"Г‚ГЄГ«ГѕГ·ГЁГІГј Г ГўГІГ®-Г®ГІГЇГ°Г ГўГЄГі##ad", ad_active_bool) then
                     cfg.ad_active = ad_active_bool[0]
                     if cfg.ad_active then
                         ad_last_time = os.clock() * 1000
@@ -1416,20 +1416,20 @@ imgui.OnFrame(function() return window_state[0] end, function()
                     save_cfg()
                 end
                 imgui.SameLine()
-                if imgui.Button(u8"Отправить сейчас", imgui.ImVec2(145, 26)) then
+                if imgui.Button(u8"ГЋГІГЇГ°Г ГўГЁГІГј Г±ГҐГ©Г·Г Г±", imgui.ImVec2(145, 26)) then
                     send_ad_messages()
                     ad_last_time = os.clock() * 1000
                 end
 
                 imgui.PushItemWidth(175)
-                if imgui.InputInt(u8"Интервал (мин)##ad", ad_int_min, 1, 5) then
+                if imgui.InputInt(u8"Г€Г­ГІГҐГ°ГўГ Г« (Г¬ГЁГ­)##ad", ad_int_min, 1, 5) then
                     if ad_int_min[0] < 1 then ad_int_min[0] = 1 end
                     cfg.ad_interval_min = ad_int_min[0]
                     ad_last_time = os.clock() * 1000
                     save_cfg()
                 end
                 imgui.SameLine()
-                if imgui.InputInt(u8"Пауза (мс)##ad", ad_delay_int, 100, 500) then
+                if imgui.InputInt(u8"ГЏГ ГіГ§Г  (Г¬Г±)##ad", ad_delay_int, 100, 500) then
                     if ad_delay_int[0] < 0 then ad_delay_int[0] = 0 end
                     cfg.ad_delay_ms = ad_delay_int[0]
                     save_cfg()
@@ -1438,10 +1438,10 @@ imgui.OnFrame(function() return window_state[0] end, function()
 
                 imgui.Separator()
                 imgui.PushItemWidth(315)
-                imgui.InputTextWithHint("##ad_new", u8"Текст (без / подставится /fc)", ad_new_buf, ffi.sizeof(ad_new_buf))
+                imgui.InputTextWithHint("##ad_new", u8"Г’ГҐГЄГ±ГІ (ГЎГҐГ§ / ГЇГ®Г¤Г±ГІГ ГўГЁГІГ±Гї /fc)", ad_new_buf, ffi.sizeof(ad_new_buf))
                 imgui.PopItemWidth()
                 imgui.SameLine()
-                if imgui.Button(u8"+ Добавить##ad", imgui.ImVec2(115, 26)) then
+                if imgui.Button(u8"+ Г„Г®ГЎГ ГўГЁГІГј##ad", imgui.ImVec2(115, 26)) then
                     local val = u8:decode(ffi.string(ad_new_buf)):match("^%s*(.-)%s*$")
                     if val ~= "" then
                         table.insert(cfg.ad_messages, format_family_message(val))
@@ -1458,7 +1458,7 @@ imgui.OnFrame(function() return window_state[0] end, function()
                         imgui.InputText("##ad_ed_" .. i, ad_edit_buf, ffi.sizeof(ad_edit_buf))
                         imgui.PopItemWidth()
                         imgui.SameLine()
-                        if imgui.Button(u8"ОК##ad_ok_" .. i, imgui.ImVec2(55, 24)) then
+                        if imgui.Button(u8"ГЋГЉ##ad_ok_" .. i, imgui.ImVec2(55, 24)) then
                             local upd = u8:decode(ffi.string(ad_edit_buf)):match("^%s*(.-)%s*$")
                             if upd ~= "" then
                                 cfg.ad_messages[i] = format_family_message(upd)
@@ -1467,20 +1467,20 @@ imgui.OnFrame(function() return window_state[0] end, function()
                             ad_edit_idx = -1
                         end
                         imgui.SameLine()
-                        if imgui.Button(u8"Отм.##ad_cn_" .. i, imgui.ImVec2(65, 24)) then
+                        if imgui.Button(u8"ГЋГІГ¬.##ad_cn_" .. i, imgui.ImVec2(65, 24)) then
                             ad_edit_idx = -1
                         end
                     else
                         imgui.TextWrapped(string.format("%d. %s", i, u8(msg)))
                         imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(0.45, 0.08, 0.10, 1.0))
-                        if imgui.Button(u8"Удалить строку##ad_d_" .. i, imgui.ImVec2(125, 22)) then
+                        if imgui.Button(u8"Г“Г¤Г Г«ГЁГІГј Г±ГІГ°Г®ГЄГі##ad_d_" .. i, imgui.ImVec2(125, 22)) then
                             table.remove(cfg.ad_messages, i)
                             save_cfg()
                             ad_edit_idx = -1
                         end
                         imgui.PopStyleColor()
                         imgui.SameLine()
-                        if imgui.Button(u8"Изменить##ad_e_" .. i, imgui.ImVec2(105, 22)) then
+                        if imgui.Button(u8"Г€Г§Г¬ГҐГ­ГЁГІГј##ad_e_" .. i, imgui.ImVec2(105, 22)) then
                             ad_edit_idx = i
                             ffi.copy(ad_edit_buf, u8(msg))
                         end
@@ -1491,25 +1491,25 @@ imgui.OnFrame(function() return window_state[0] end, function()
             end
 
         elseif active_tab == 3 then
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"АВТОПОЕДАНИЕ ПРИ ГОЛОДЕ")
-            if imgui.Checkbox(u8"Включить авто-еду##eat", eat_en_bool) then
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"ГЂГ‚Г’ГЋГЏГЋГ…Г„ГЂГЌГ€Г… ГЏГђГ€ ГѓГЋГ‹ГЋГ„Г…")
+            if imgui.Checkbox(u8"Г‚ГЄГ«ГѕГ·ГЁГІГј Г ГўГІГ®-ГҐГ¤Гі##eat", eat_en_bool) then
                 cfg.eat_enabled = eat_en_bool[0]
                 save_cfg()
             end
 
             imgui.PushItemWidth(240)
-            if imgui.InputInt(u8"Порций на команду", eat_port_int, 1, 1) then
+            if imgui.InputInt(u8"ГЏГ®Г°Г¶ГЁГ© Г­Г  ГЄГ®Г¬Г Г­Г¤Гі", eat_port_int, 1, 1) then
                 if eat_port_int[0] < 1 then eat_port_int[0] = 1 end
                 if eat_port_int[0] > 10 then eat_port_int[0] = 10 end
                 cfg.eat_portions = eat_port_int[0]
                 save_cfg()
             end
-            if imgui.InputInt(u8"Задержка между командами (мс)", eat_delay_int, 100, 500) then
+            if imgui.InputInt(u8"Г‡Г Г¤ГҐГ°Г¦ГЄГ  Г¬ГҐГ¦Г¤Гі ГЄГ®Г¬Г Г­Г¤Г Г¬ГЁ (Г¬Г±)", eat_delay_int, 100, 500) then
                 if eat_delay_int[0] < 200 then eat_delay_int[0] = 200 end
                 cfg.eat_delay_ms = eat_delay_int[0]
                 save_cfg()
             end
-            if imgui.InputInt(u8"Кулдаун срабатывания (сек)", eat_cool_int, 1, 5) then
+            if imgui.InputInt(u8"ГЉГіГ«Г¤Г ГіГ­ Г±Г°Г ГЎГ ГІГ»ГўГ Г­ГЁГї (Г±ГҐГЄ)", eat_cool_int, 1, 5) then
                 if eat_cool_int[0] < 1 then eat_cool_int[0] = 1 end
                 cfg.eat_cooldown_sec = eat_cool_int[0]
                 save_cfg()
@@ -1517,27 +1517,27 @@ imgui.OnFrame(function() return window_state[0] end, function()
             imgui.PopItemWidth()
 
             imgui.Separator()
-            imgui.TextColored(imgui.ImVec4(0.85, 0.85, 0.90, 1.0), u8"Приоритет команд: " .. table.concat(cfg.eat_priority, " -> "))
-            imgui.TextWrapped(u8"Срабатывает автоматически при сообщениях о голоде в чате или на экране.")
+            imgui.TextColored(imgui.ImVec4(0.85, 0.85, 0.90, 1.0), u8"ГЏГ°ГЁГ®Г°ГЁГІГҐГІ ГЄГ®Г¬Г Г­Г¤: " .. table.concat(cfg.eat_priority, " -> "))
+            imgui.TextWrapped(u8"Г‘Г°Г ГЎГ ГІГ»ГўГ ГҐГІ Г ГўГІГ®Г¬Г ГІГЁГ·ГҐГ±ГЄГЁ ГЇГ°ГЁ Г±Г®Г®ГЎГ№ГҐГ­ГЁГїГµ Г® ГЈГ®Г«Г®Г¤ГҐ Гў Г·Г ГІГҐ ГЁГ«ГЁ Г­Г  ГЅГЄГ°Г Г­ГҐ.")
 
         elseif active_tab == 4 then
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"АВТО-ИНВАЙТ 5+")
-            imgui.Text(string.format(u8"Требуемый ранг: %d+ | Активация: /sinv", cfg.required_rank))
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"ГЂГ‚Г’ГЋ-Г€ГЌГ‚ГЂГ‰Г’ 5+")
+            imgui.Text(string.format(u8"Г’Г°ГҐГЎГіГҐГ¬Г»Г© Г°Г Г­ГЈ: %d+ | ГЂГЄГІГЁГўГ Г¶ГЁГї: /sinv", cfg.required_rank))
 
             if not can_use_invite() then
-                imgui.TextColored(imgui.ImVec4(1.0, 0.30, 0.35, 1.0), u8"Раздел доступен только с 5 ранга в семье.")
+                imgui.TextColored(imgui.ImVec4(1.0, 0.30, 0.35, 1.0), u8"ГђГ Г§Г¤ГҐГ« Г¤Г®Г±ГІГіГЇГҐГ­ ГІГ®Г«ГјГЄГ® Г± 5 Г°Г Г­ГЈГ  Гў Г±ГҐГ¬ГјГҐ.")
             else
-                if imgui.Checkbox(u8"Включить авто-инвайт (/sinv)##inv", inv_en_bool) then
+                if imgui.Checkbox(u8"Г‚ГЄГ«ГѕГ·ГЁГІГј Г ГўГІГ®-ГЁГ­ГўГ Г©ГІ (/sinv)##inv", inv_en_bool) then
                     cfg.invite_enabled = inv_en_bool[0]
                     save_cfg()
                 end
                 imgui.PushItemWidth(220)
-                if imgui.InputInt(u8"Задержка инвайта (мс)", inv_delay_int, 100, 500) then
+                if imgui.InputInt(u8"Г‡Г Г¤ГҐГ°Г¦ГЄГ  ГЁГ­ГўГ Г©ГІГ  (Г¬Г±)", inv_delay_int, 100, 500) then
                     if inv_delay_int[0] < 500 then inv_delay_int[0] = 500 end
                     cfg.invite_delay_ms = inv_delay_int[0]
                     save_cfg()
                 end
-                if imgui.InputFloat(u8"Дистанция (м)", inv_dist_flt, 10.0, 50.0, "%.1f") then
+                if imgui.InputFloat(u8"Г„ГЁГ±ГІГ Г­Г¶ГЁГї (Г¬)", inv_dist_flt, 10.0, 50.0, "%.1f") then
                     if inv_dist_flt[0] < 5.0 then inv_dist_flt[0] = 5.0 end
                     cfg.invite_max_dist = inv_dist_flt[0]
                     save_cfg()
@@ -1546,25 +1546,25 @@ imgui.OnFrame(function() return window_state[0] end, function()
             end
 
         elseif active_tab == 5 then
-            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"TELEGRAM ОПОВЕЩЕНИЯ (КОНТЕЙНЕРЫ)")
-            if imgui.Checkbox(u8"Включить оповещения о контейнерах##tg", tg_en_bool) then
+            imgui.TextColored(imgui.ImVec4(1.0, 0.25, 0.28, 1.0), u8"TELEGRAM ГЋГЏГЋГ‚Г…Г™Г…ГЌГ€Гџ (ГЉГЋГЌГ’Г…Г‰ГЌГ…ГђГ›)")
+            if imgui.Checkbox(u8"Г‚ГЄГ«ГѕГ·ГЁГІГј Г®ГЇГ®ГўГҐГ№ГҐГ­ГЁГї Г® ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г Гµ##tg", tg_en_bool) then
                 cfg.tg_enabled = tg_en_bool[0]
                 save_cfg()
             end
 
             imgui.PushItemWidth(340)
-            if imgui.InputTextWithHint(u8"Bot Token##tg_t", u8"Например: 123456:ABC-DEF...", tg_token_buf, ffi.sizeof(tg_token_buf)) then
+            if imgui.InputTextWithHint(u8"Bot Token##tg_t", u8"ГЌГ ГЇГ°ГЁГ¬ГҐГ°: 123456:ABC-DEF...", tg_token_buf, ffi.sizeof(tg_token_buf)) then
                 cfg.tg_bot_token = ffi.string(tg_token_buf):match("^%s*(.-)%s*$")
                 save_cfg()
             end
-            if imgui.InputTextWithHint(u8"Chat ID##tg_c", u8"ID чата или канала (например: -1001234567890)", tg_chat_buf, ffi.sizeof(tg_chat_buf)) then
+            if imgui.InputTextWithHint(u8"Chat ID##tg_c", u8"ID Г·Г ГІГ  ГЁГ«ГЁ ГЄГ Г­Г Г«Г  (Г­Г ГЇГ°ГЁГ¬ГҐГ°: -1001234567890)", tg_chat_buf, ffi.sizeof(tg_chat_buf)) then
                 cfg.tg_chat_id = ffi.string(tg_chat_buf):match("^%s*(.-)%s*$")
                 save_cfg()
             end
             imgui.PopItemWidth()
 
             imgui.PushItemWidth(180)
-            if imgui.InputInt(u8"Кулдаун отправки (сек)##tg_cd", tg_cool_int, 5, 15) then
+            if imgui.InputInt(u8"ГЉГіГ«Г¤Г ГіГ­ Г®ГІГЇГ°Г ГўГЄГЁ (Г±ГҐГЄ)##tg_cd", tg_cool_int, 5, 15) then
                 if tg_cool_int[0] < 5 then tg_cool_int[0] = 5 end
                 cfg.tg_cooldown_sec = tg_cool_int[0]
                 save_cfg()
@@ -1572,13 +1572,13 @@ imgui.OnFrame(function() return window_state[0] end, function()
             imgui.PopItemWidth()
 
             imgui.Spacing()
-            if imgui.Button(u8"Отправить тестовое сообщение", imgui.ImVec2(240, 28)) then
-                send_tg_message("[TBG] Тестовое уведомление: бот для оповещений о контейнерах работает!", true)
-                sampAddChatMessage("[TBG] Тестовое сообщение отправлено в Telegram.", 0x00FF88)
+            if imgui.Button(u8"ГЋГІГЇГ°Г ГўГЁГІГј ГІГҐГ±ГІГ®ГўГ®ГҐ Г±Г®Г®ГЎГ№ГҐГ­ГЁГҐ", imgui.ImVec2(240, 28)) then
+                send_tg_message("[TBG] Г’ГҐГ±ГІГ®ГўГ®ГҐ ГіГўГҐГ¤Г®Г¬Г«ГҐГ­ГЁГҐ: ГЎГ®ГІ Г¤Г«Гї Г®ГЇГ®ГўГҐГ№ГҐГ­ГЁГ© Г® ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г Гµ Г°Г ГЎГ®ГІГ ГҐГІ!", true)
+                sampAddChatMessage("[TBG] Г’ГҐГ±ГІГ®ГўГ®ГҐ Г±Г®Г®ГЎГ№ГҐГ­ГЁГҐ Г®ГІГЇГ°Г ГўГ«ГҐГ­Г® Гў Telegram.", 0x00FF88)
             end
 
             imgui.Separator()
-            imgui.TextWrapped(u8"При появлении в чате сообщений о контейнерах (ограбление, начало, война, аукцион, порт) скрипт автоматически перешлёт текст в указанный Telegram-чат или канал.")
+            imgui.TextWrapped(u8"ГЏГ°ГЁ ГЇГ®ГїГўГ«ГҐГ­ГЁГЁ Гў Г·Г ГІГҐ Г±Г®Г®ГЎГ№ГҐГ­ГЁГ© Г® ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Г Гµ (Г®ГЈГ°Г ГЎГ«ГҐГ­ГЁГҐ, Г­Г Г·Г Г«Г®, ГўГ®Г©Г­Г , Г ГіГЄГ¶ГЁГ®Г­, ГЇГ®Г°ГІ) Г±ГЄГ°ГЁГЇГІ Г ГўГІГ®Г¬Г ГІГЁГ·ГҐГ±ГЄГЁ ГЇГҐГ°ГҐГёГ«ВёГІ ГІГҐГЄГ±ГІ Гў ГіГЄГ Г§Г Г­Г­Г»Г© Telegram-Г·Г ГІ ГЁГ«ГЁ ГЄГ Г­Г Г«.")
         end
 
         imgui.EndChild()
@@ -1633,7 +1633,7 @@ function main()
         if sub == "reset" or sub == "clear" then
             invited_ids = {}
             declined_invite_ids = {}
-            sampAddChatMessage("[TBG] Список выданных /finvite ID и отказов очищен.", 0x00FF88)
+            sampAddChatMessage("[TBG] Г‘ГЇГЁГ±Г®ГЄ ГўГ»Г¤Г Г­Г­Г»Гµ /finvite ID ГЁ Г®ГІГЄГ Г§Г®Гў Г®Г·ГЁГ№ГҐГ­.", 0x00FF88)
             return
         end
         if sub == "rank5" or sub == "force" then
@@ -1642,7 +1642,7 @@ function main()
             save_cfg()
         end
         if not can_use_invite() then
-            sampAddChatMessage(string.format("[TBG] Авто-инвайт доступен с %d ранга (сейчас %d). Используйте /sinv force или укажите ранг в /tbg.", cfg.rank_finvite, cfg.my_rank), 0xFF4444)
+            sampAddChatMessage(string.format("[TBG] ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ Г¤Г®Г±ГІГіГЇГҐГ­ Г± %d Г°Г Г­ГЈГ  (Г±ГҐГ©Г·Г Г± %d). Г€Г±ГЇГ®Г«ГјГ§ГіГ©ГІГҐ /sinv force ГЁГ«ГЁ ГіГЄГ Г¦ГЁГІГҐ Г°Г Г­ГЈ Гў /tbg.", cfg.rank_finvite, cfg.my_rank), 0xFF4444)
             return
         end
         cfg.invite_enabled = not cfg.invite_enabled
@@ -1654,9 +1654,9 @@ function main()
         end
         save_cfg()
         if cfg.invite_enabled then
-            sampAddChatMessage("[TBG] Авто-инвайт (/sinv): ВКЛ", 0x00FF88)
+            sampAddChatMessage("[TBG] ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ (/sinv): Г‚ГЉГ‹", 0x00FF88)
         else
-            sampAddChatMessage("[TBG] Авто-инвайт (/sinv): ВЫКЛ", 0xFF4444)
+            sampAddChatMessage("[TBG] ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ (/sinv): Г‚Г›ГЉГ‹", 0xFF4444)
         end
     end)
 
@@ -1675,7 +1675,7 @@ function main()
             if wasKeyPressed(0x1B) or wasKeyPressed(0x0D) then
                 binding_mode = false
                 bind_step = 0
-                sampAddChatMessage("[TBG] Назначение клавиши отменено.", 0xFFAA00)
+                sampAddChatMessage("[TBG] ГЌГ Г§Г­Г Г·ГҐГ­ГЁГҐ ГЄГ«Г ГўГЁГёГЁ Г®ГІГ¬ГҐГ­ГҐГ­Г®.", 0xFFAA00)
             else
                 for vk = 0x08, 0xFE do
                     if vk ~= 0x0D and vk ~= 0x1B and wasKeyPressed(vk) then
@@ -1685,7 +1685,7 @@ function main()
                             save_cfg()
                             binding_mode = false
                             bind_step = 0
-                            sampAddChatMessage("[TBG] Новая активация: " .. format_combo(), 0xFF3333)
+                            sampAddChatMessage("[TBG] ГЌГ®ГўГ Гї Г ГЄГІГЁГўГ Г¶ГЁГї: " .. format_combo(), 0xFF3333)
                             break
                         elseif bind_step == 2 then
                             temp_k1 = vk
@@ -1698,7 +1698,7 @@ function main()
                                 save_cfg()
                                 binding_mode = false
                                 bind_step = 0
-                                sampAddChatMessage("[TBG] Новая активация: " .. format_combo(), 0xFF3333)
+                                sampAddChatMessage("[TBG] ГЌГ®ГўГ Гї Г ГЄГІГЁГўГ Г¶ГЁГї: " .. format_combo(), 0xFF3333)
                                 break
                             end
                         end
@@ -1725,7 +1725,7 @@ function main()
             end
         end
 
-        -- Контроль телепортации для авто-стопа /sinv
+        -- ГЉГ®Г­ГІГ°Г®Г«Гј ГІГҐГ«ГҐГЇГ®Г°ГІГ Г¶ГЁГЁ Г¤Г«Гї Г ГўГІГ®-Г±ГІГ®ГЇГ  /sinv
         if doesCharExist(PLAYER_PED) then
             local px, py, pz = getCharCoordinates(PLAYER_PED)
             if last_player_pos and os.clock() > teleport_grace_until then
@@ -1739,7 +1739,7 @@ function main()
             last_player_pos = nil
         end
 
-        -- Авто-инвайт (доступен с 5 ранга, стоп при админе/телепорте, повтор до отказа на N, пропуск в авто)
+        -- ГЂГўГІГ®-ГЁГ­ГўГ Г©ГІ (Г¤Г®Г±ГІГіГЇГҐГ­ Г± 5 Г°Г Г­ГЈГ , Г±ГІГ®ГЇ ГЇГ°ГЁ Г Г¤Г¬ГЁГ­ГҐ/ГІГҐГ«ГҐГЇГ®Г°ГІГҐ, ГЇГ®ГўГІГ®Г° Г¤Г® Г®ГІГЄГ Г§Г  Г­Г  N, ГЇГ°Г®ГЇГіГ±ГЄ Гў Г ГўГІГ®)
         if cfg.invite_enabled and can_use_invite() and doesCharExist(PLAYER_PED) then
             local okId, myId = sampGetPlayerIdByCharHandle(PLAYER_PED)
             if not okId then myId = -1 end
